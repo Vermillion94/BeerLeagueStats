@@ -19,6 +19,10 @@ jobs:
         run: |
           # Name includes timestamp so the Streamlit app (which sorts by filename) picks it up
           FILENAME="beerleague_backup_$(date -u +%Y%m%d_%H%M%S).db"
+          # data/ only ever held snapshots; after the 2026-12-11 history purge
+          # it isn't in the repo, so create it. The export is public data only
+          # (website ADR-0040).
+          mkdir -p data
           curl -f -o "data/${FILENAME}" \
             -H "x-export-key: ${{ secrets.DB_EXPORT_KEY }}" \
             "${{ secrets.WEBSITE_URL }}/api/db-export"

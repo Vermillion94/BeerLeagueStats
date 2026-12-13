@@ -808,7 +808,7 @@ async function route() {
   try {
     state.index = await fetch('data/index.json').then(r => r.json());
     $('#meta').textContent = 'Data through ' + state.index.data_through;
-    $('#foot').innerHTML = `Data through <b>${esc(state.index.data_through)}</b>, rebuilt nightly from the league site. Standings, tiebreakers, dropped teams and playoff seeding follow the site's own rules.`;
+    $('#foot').innerHTML = `Data through <b>${esc(state.index.data_through)}</b>, rebuilt nightly from the league site. Standings, tiebreakers, dropped teams and playoff seeding follow the site's own rules. <a href="https://github.com/Vermillion94/BeerLeagueStats/blob/master/WIZARDS.md" target="_blank" rel="noopener">How every number here is made</a> · <a href="https://beer-league.games/data-wizards" target="_blank" rel="noopener">Join the Data Wizards</a>`;
     addEventListener('hashchange', route);
     await route();
   } catch (e) { $('#page').innerHTML = `<p class="note" style="margin-top:30px">Could not load the stats data (${esc(e.message)}).</p>`; console.error(e); }
